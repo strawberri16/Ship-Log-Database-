@@ -6,7 +6,7 @@ Shipboard navigation records were extracted from Richard Hakluyt's *Principal Na
 
 ---
 
-## current Progress & Interactive Map Preview
+## current progress & interactive map preview
 
 ![Interactive Map Preview](assets/Screenshot%202026-12-10%20205525.png)
 
