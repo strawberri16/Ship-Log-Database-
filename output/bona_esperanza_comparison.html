@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5d5774a451ed0355f63cf8d6e686e896 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_5d5774a451ed0355f63cf8d6e686e896" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5d5774a451ed0355f63cf8d6e686e896 = L.map(
+                "map_5d5774a451ed0355f63cf8d6e686e896",
+                {
+                    center: [65.5, 16.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_966ced33c4c034055744577dd4dc8772 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_966ced33c4c034055744577dd4dc8772.addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+        
+    
+            var tile_layer_69a0916969f87b23a7e6a90402865241 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 10,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; GEBCO, NOAA, CHS",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_69a0916969f87b23a7e6a90402865241.addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+        
+    
+            var tile_layer_1a59dacd916deb46c827f28d44006d8f = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1a59dacd916deb46c827f28d44006d8f.addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+        
+    
+            var tile_layer_104f8d84b319ce10169576ac95758143 = L.tileLayer(
+                "https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "OpenSeaMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_104f8d84b319ce10169576ac95758143.addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+        
+    
+            var feature_group_963fb9e511888833585583dbed02c06f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_8ea6fc79d51b814dbd09b37e8e7a8410 = L.marker(
+                [51.482, 0.005],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_310634beb469fa7e1558817b3505514e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b156f6e5c513d1be8b22e407f0f5a362 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_29f75f1e88b1ff8c8fca42633a238db6 = $(`<div id="html_29f75f1e88b1ff8c8fca42633a238db6" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-05-11<br><b>Location:</b> Deptford (Thames Departure)<br><b>Bearing:</b> nan<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> about two of the clocke, we departed from Detford, passing by Greenwich, saluting the kings Majesty then being there, shooting off our ordinance, & so valed unto Blackwall, and there remained until the 17. day, and that ...</div>`)[0];
+                popup_b156f6e5c513d1be8b22e407f0f5a362.setContent(html_29f75f1e88b1ff8c8fca42633a238db6);
+            
+        
+
+        marker_8ea6fc79d51b814dbd09b37e8e7a8410.bindPopup(popup_b156f6e5c513d1be8b22e407f0f5a362)
+        ;
+
+        
+    
+    
+            marker_8ea6fc79d51b814dbd09b37e8e7a8410.bindTooltip(
+                `<div>
+                     1553-05-11 — Deptford (Thames Departure)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8ea6fc79d51b814dbd09b37e8e7a8410.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8ea6fc79d51b814dbd09b37e8e7a8410.setIcon(icon_310634beb469fa7e1558817b3505514e);
+            
+    
+            var marker_5b66140ccb1daf8c2e2197e80eda4678 = L.marker(
+                [51.965, 1.32],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_bdd83dbaf36d10a0160d6fc5045e8d87 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9fc7d2c0d53d0cc524eb388de6dc4b3d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0a9813666b794e6635e93915f1d61199 = $(`<div id="html_0a9813666b794e6635e93915f1d61199" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-05-26<br><b>Location:</b> Orwell / Harwich Haven<br><b>Bearing:</b> Southwest<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> at five of the clock in the morning, we weyed our anker, and sailed over the Nase, the winde being at the Southwest, untill wee came to Orwell wands, and there came to an anker, and abode there untill the 28. day....</div>`)[0];
+                popup_9fc7d2c0d53d0cc524eb388de6dc4b3d.setContent(html_0a9813666b794e6635e93915f1d61199);
+            
+        
+
+        marker_5b66140ccb1daf8c2e2197e80eda4678.bindPopup(popup_9fc7d2c0d53d0cc524eb388de6dc4b3d)
+        ;
+
+        
+    
+    
+            marker_5b66140ccb1daf8c2e2197e80eda4678.bindTooltip(
+                `<div>
+                     1553-05-26 — Orwell / Harwich Haven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5b66140ccb1daf8c2e2197e80eda4678.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5b66140ccb1daf8c2e2197e80eda4678.setIcon(icon_bdd83dbaf36d10a0160d6fc5045e8d87);
+            
+    
+            var marker_60168adbe4310062ece9a18945a9482e = L.marker(
+                [52.608, 1.73],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_73d5ed9e5c9cdaab67a6628ea3e9c8bb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e0ba20c1013b308d4110b93de860999 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bfb9d913168a0df0b34023852ff62213 = $(`<div id="html_bfb9d913168a0df0b34023852ff62213" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-05-30<br><b>Location:</b> Great Yarmouth<br><b>Bearing:</b> nan<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> at five of the clocke in the morning wee set saile, and came against Yermouth about three leagues into the sea, riding there at anker all that night....</div>`)[0];
+                popup_3e0ba20c1013b308d4110b93de860999.setContent(html_bfb9d913168a0df0b34023852ff62213);
+            
+        
+
+        marker_60168adbe4310062ece9a18945a9482e.bindPopup(popup_3e0ba20c1013b308d4110b93de860999)
+        ;
+
+        
+    
+    
+            marker_60168adbe4310062ece9a18945a9482e.bindTooltip(
+                `<div>
+                     1553-05-30 — Great Yarmouth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_60168adbe4310062ece9a18945a9482e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_60168adbe4310062ece9a18945a9482e.setIcon(icon_73d5ed9e5c9cdaab67a6628ea3e9c8bb);
+            
+    
+            var marker_f6a0278466943f601ad587a911911fc3 = L.marker(
+                [51.965, 1.32],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_7d464af3b087975b0f78105eb6760083 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7bbc9cb9b9ac127f6d02841a7cab994 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_406584a4a5dc4807e6ff943e4ef92565 = $(`<div id="html_406584a4a5dc4807e6ff943e4ef92565" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-06-01<br><b>Location:</b> Orwell / Harwich Haven<br><b>Bearing:</b> North<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> the winde being at North contrary to us, wee came backe againe to Orwell, and remained there untill the 15. day, tarying for the winde, for all this time the winde was contrary to our purpose. [I. 235.]...</div>`)[0];
+                popup_a7bbc9cb9b9ac127f6d02841a7cab994.setContent(html_406584a4a5dc4807e6ff943e4ef92565);
+            
+        
+
+        marker_f6a0278466943f601ad587a911911fc3.bindPopup(popup_a7bbc9cb9b9ac127f6d02841a7cab994)
+        ;
+
+        
+    
+    
+            marker_f6a0278466943f601ad587a911911fc3.bindTooltip(
+                `<div>
+                     1553-06-01 — Orwell / Harwich Haven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f6a0278466943f601ad587a911911fc3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f6a0278466943f601ad587a911911fc3.setIcon(icon_7d464af3b087975b0f78105eb6760083);
+            
+    
+            var marker_909f9e5bed1bbe723a3a759e6ad785e4 = L.marker(
+                [52.084, 1.576],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_28953ae0d2ab5defb6875853f1d5daef = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f7abaa222530a66186b01e019053ef6c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d1ccf06d5b10f69c460cf3a57de95e6f = $(`<div id="html_d1ccf06d5b10f69c460cf3a57de95e6f" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-06-17<br><b>Location:</b> Orford Ness<br><b>Bearing:</b> nan<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> about five of the clocke before noone we went backe unto Orfordnesse, and there remained untill the 19 day....</div>`)[0];
+                popup_f7abaa222530a66186b01e019053ef6c.setContent(html_d1ccf06d5b10f69c460cf3a57de95e6f);
+            
+        
+
+        marker_909f9e5bed1bbe723a3a759e6ad785e4.bindPopup(popup_f7abaa222530a66186b01e019053ef6c)
+        ;
+
+        
+    
+    
+            marker_909f9e5bed1bbe723a3a759e6ad785e4.bindTooltip(
+                `<div>
+                     1553-06-17 — Orford Ness
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_909f9e5bed1bbe723a3a759e6ad785e4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_909f9e5bed1bbe723a3a759e6ad785e4.setIcon(icon_28953ae0d2ab5defb6875853f1d5daef);
+            
+    
+            var marker_b7fe80c4817e40759f772b0facbe224c = L.marker(
+                [68.0, 12.117],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_8c5e34479a665df18e27698a3d571aff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ff30174487f50981685d987b24a2909a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ad0b4d7dd21da253e314bbf3e58fed29 = $(`<div id="html_ad0b4d7dd21da253e314bbf3e58fed29" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-06-22<br><b>Location:</b> Rost / Lofoten Islands<br><b>Bearing:</b> Northnortheast<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> the winde comming fayre, we departed from Rost, sailing Northnortheast, keeping the sea untill the 27 day, and then we drew neere unto the land, which was still East of us : then went foorth our Pinnesse to seeke harboro...</div>`)[0];
+                popup_ff30174487f50981685d987b24a2909a.setContent(html_ad0b4d7dd21da253e314bbf3e58fed29);
+            
+        
+
+        marker_b7fe80c4817e40759f772b0facbe224c.bindPopup(popup_ff30174487f50981685d987b24a2909a)
+        ;
+
+        
+    
+    
+            marker_b7fe80c4817e40759f772b0facbe224c.bindTooltip(
+                `<div>
+                     1553-06-22 — Rost / Lofoten Islands
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b7fe80c4817e40759f772b0facbe224c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b7fe80c4817e40759f772b0facbe224c.setIcon(icon_8c5e34479a665df18e27698a3d571aff);
+            
+    
+            var marker_0669a80831700b1968761e4fa7ac55ab = L.marker(
+                [52.084, 1.576],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_2f9a5559d9026d726ed9e015e5ddc5dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7b6a98864a2bdd26364107d6bf3ac610 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d1e4f42dca94aaa27c8223c06c27d050 = $(`<div id="html_d1e4f42dca94aaa27c8223c06c27d050" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-06-23<br><b>Location:</b> Orford Ness<br><b>Bearing:</b> Southwest<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> the wind being faire in the Southwest we hailed into the seas to Orfordnesse, and from thence into the seas ten leagues Northeast : then being past the sands, we changed our course sixe leagues Northnortheast : about mid...</div>`)[0];
+                popup_7b6a98864a2bdd26364107d6bf3ac610.setContent(html_d1e4f42dca94aaa27c8223c06c27d050);
+            
+        
+
+        marker_0669a80831700b1968761e4fa7ac55ab.bindPopup(popup_7b6a98864a2bdd26364107d6bf3ac610)
+        ;
+
+        
+    
+    
+            marker_0669a80831700b1968761e4fa7ac55ab.bindTooltip(
+                `<div>
+                     1553-06-23 — Orford Ness
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0669a80831700b1968761e4fa7ac55ab.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0669a80831700b1968761e4fa7ac55ab.setIcon(icon_2f9a5559d9026d726ed9e015e5ddc5dc);
+            
+    
+            var marker_4280a56d59556c143d1b70b92b468c19 = L.marker(
+                [66.0, 10.5],
+                {
+}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            var icon_c26b8d91b9d4b60ffee73743b90e86c6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "compass",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d03131261cae79b88bd9fcf24dee1dec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_473e416f004c5d3e4a3472fb66e6ab4a = $(`<div id="html_473e416f004c5d3e4a3472fb66e6ab4a" style="width: 100.0%; height: 100.0%;"><b>Date:</b> 1553-06-27<br><b>Location:</b> nan<br><b>Bearing:</b> Northnorthwest<br><b>Wind:</b> N/A<br><b>Log Excerpt:</b> about seven of the clocke Northnorthwest 42 leagues to the ende to fall with Shotland : then the wind veared to the West, so that we could lie but North and by West, continuing in the same course 40 leagues, 218 A.D. 155...</div>`)[0];
+                popup_d03131261cae79b88bd9fcf24dee1dec.setContent(html_473e416f004c5d3e4a3472fb66e6ab4a);
+            
+        
+
+        marker_4280a56d59556c143d1b70b92b468c19.bindPopup(popup_d03131261cae79b88bd9fcf24dee1dec)
+        ;
+
+        
+    
+    
+            marker_4280a56d59556c143d1b70b92b468c19.bindTooltip(
+                `<div>
+                     1553-06-27 — nan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4280a56d59556c143d1b70b92b468c19.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4280a56d59556c143d1b70b92b468c19.setIcon(icon_c26b8d91b9d4b60ffee73743b90e86c6);
+            
+    
+            var poly_line_1d1c571aa23ea9f0278734b828dd3c8e = L.polyline(
+                [[51.482, 0.005], [51.965, 1.32], [52.608, 1.73], [51.965, 1.32], [52.084, 1.576], [68.0, 12.117], [52.084, 1.576], [66.0, 10.5]],
+                {"bubblingMouseEvents": true, "color": "#0275d8", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0275d8", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_963fb9e511888833585583dbed02c06f);
+        
+    
+            poly_line_1d1c571aa23ea9f0278734b828dd3c8e.bindTooltip(
+                `<div>
+                     1553 Outward Voyage Track
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_963fb9e511888833585583dbed02c06f.addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+        
+    
+            var feature_group_0635ae7cc6509b5fe80a8577e7cd582b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_a9abdeddd01bb88f7d780ef7ed1525d8 = L.circle(
+                [63.65, 9.35],
+                {"bubblingMouseEvents": true, "color": "#d9534f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d9534f", "fillOpacity": 0.28, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18000, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0635ae7cc6509b5fe80a8577e7cd582b);
+        
+    
+        var popup_6540409efd4db47bea629e5d2b2da0c1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_205fd40c4727967002bf429e4a1d522e = $(`<div id="html_205fd40c4727967002bf429e4a1d522e" style="width: 100.0%; height: 100.0%;"><b>Ship:</b> Bona Confidentia<br><b>Source:</b> Norwegian Coastal Eyewitnesses (Late 1556)<br><b>Claimed Area:</b> Outer Reefs near Trondheim<br><b>Mechanism:</b> split_on_rock<br><b>Notes:</b> Seen splitting on a coastal rock during a violent gale; all hands lost.</div>`)[0];
+                popup_6540409efd4db47bea629e5d2b2da0c1.setContent(html_205fd40c4727967002bf429e4a1d522e);
+            
+        
+
+        circle_a9abdeddd01bb88f7d780ef7ed1525d8.bindPopup(popup_6540409efd4db47bea629e5d2b2da0c1)
+        ;
+
+        
+    
+    
+            circle_a9abdeddd01bb88f7d780ef7ed1525d8.bindTooltip(
+                `<div>
+                     Bona Confidentia: Outer Reefs near Trondheim (split_on_rock)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_4a6d42f181288ab4f032580974504544 = L.circle(
+                [63.52, 9.85],
+                {"bubblingMouseEvents": true, "color": "#f0ad4e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f0ad4e", "fillOpacity": 0.28, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22000, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0635ae7cc6509b5fe80a8577e7cd582b);
+        
+    
+        var popup_7ee7bfb69902348d84c8c731eb6e5a9d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5b886f026c321fc8020c5876957e4871 = $(`<div id="html_5b886f026c321fc8020c5876957e4871" style="width: 100.0%; height: 100.0%;"><b>Ship:</b> Bona Esperanza<br><b>Source:</b> Fleet Survivors / Trondheim Account (Late 1556)<br><b>Claimed Area:</b> Approaches to Trondheim Fjord<br><b>Mechanism:</b> vanished_open_sea<br><b>Notes:</b> Bona Esperanza vanished outside the fjord while Confidentia tried to enter shelter.</div>`)[0];
+                popup_7ee7bfb69902348d84c8c731eb6e5a9d.setContent(html_5b886f026c321fc8020c5876957e4871);
+            
+        
+
+        circle_4a6d42f181288ab4f032580974504544.bindPopup(popup_7ee7bfb69902348d84c8c731eb6e5a9d)
+        ;
+
+        
+    
+    
+            circle_4a6d42f181288ab4f032580974504544.bindTooltip(
+                `<div>
+                     Bona Esperanza: Approaches to Trondheim Fjord (vanished_open_sea)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_fb2dd4e52785668d963b0a0540f32b50 = L.circle(
+                [63.48, 10.2],
+                {"bubblingMouseEvents": true, "color": "#9b59b6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9b59b6", "fillOpacity": 0.28, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20000, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0635ae7cc6509b5fe80a8577e7cd582b);
+        
+    
+        var popup_0bb88f57590346bf05f9cddd32e70dd3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_10a484c7466b41800ac339f8cfbbd297 = $(`<div id="html_10a484c7466b41800ac339f8cfbbd297" style="width: 100.0%; height: 100.0%;"><b>Ship:</b> Bona Confidentia<br><b>Source:</b> Alternative Trondheim Harbor Report (Late 1556)<br><b>Claimed Area:</b> Inner Trondheim Fjord<br><b>Mechanism:</b> lost_in_fjord<br><b>Notes:</b> Conflicting report claiming Confidentia entered Trondheim Fjord before vanishing.</div>`)[0];
+                popup_0bb88f57590346bf05f9cddd32e70dd3.setContent(html_10a484c7466b41800ac339f8cfbbd297);
+            
+        
+
+        circle_fb2dd4e52785668d963b0a0540f32b50.bindPopup(popup_0bb88f57590346bf05f9cddd32e70dd3)
+        ;
+
+        
+    
+    
+            circle_fb2dd4e52785668d963b0a0540f32b50.bindTooltip(
+                `<div>
+                     Bona Confidentia: Inner Trondheim Fjord (lost_in_fjord)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_ce77ccce8bcb474e4d898772a17dd19e = L.circle(
+                [70.37, 31.11],
+                {"bubblingMouseEvents": true, "color": "#5bc0de", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5bc0de", "fillOpacity": 0.28, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 35000, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0635ae7cc6509b5fe80a8577e7cd582b);
+        
+    
+        var popup_56b7f26395d52e82b70522ab789b90e7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7585b216676af56255d3d20a92765c4d = $(`<div id="html_7585b216676af56255d3d20a92765c4d" style="width: 100.0%; height: 100.0%;"><b>Ship:</b> Bona Esperanza<br><b>Source:</b> Stephen Borough (Searchthrift Log) (Summer 1557)<br><b>Claimed Area:</b> Kholmogory to Vardo<br><b>Mechanism:</b> unknown<br><b>Notes:</b> Searched northern harbors suspecting storms drove the ships back north.</div>`)[0];
+                popup_56b7f26395d52e82b70522ab789b90e7.setContent(html_7585b216676af56255d3d20a92765c4d);
+            
+        
+
+        circle_ce77ccce8bcb474e4d898772a17dd19e.bindPopup(popup_56b7f26395d52e82b70522ab789b90e7)
+        ;
+
+        
+    
+    
+            circle_ce77ccce8bcb474e4d898772a17dd19e.bindTooltip(
+                `<div>
+                     Bona Esperanza: Kholmogory to Vardo (unknown)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_0635ae7cc6509b5fe80a8577e7cd582b.addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+        
+    
+            var layer_control_ac0593e9c03022203660f093e43eb880_layers = {
+                base_layers : {
+                    "Coastal \u0026 Fjord Map (Esri Topo)" : tile_layer_966ced33c4c034055744577dd4dc8772,
+                    "Seafloor Bathymetry (Esri Ocean)" : tile_layer_69a0916969f87b23a7e6a90402865241,
+                    "Satellite Imagery (Esri)" : tile_layer_1a59dacd916deb46c827f28d44006d8f,
+                },
+                overlays :  {
+                    "OpenSeaMap Nautical Hazards" : tile_layer_104f8d84b319ce10169576ac95758143,
+                    "1553 Outward Logbook (Willoughby)" : feature_group_963fb9e511888833585583dbed02c06f,
+                    "1556\u20131557 Witness Testimony Zones" : feature_group_0635ae7cc6509b5fe80a8577e7cd582b,
+                },
+            };
+            let layer_control_ac0593e9c03022203660f093e43eb880 = L.control.layers(
+                layer_control_ac0593e9c03022203660f093e43eb880_layers.base_layers,
+                layer_control_ac0593e9c03022203660f093e43eb880_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5d5774a451ed0355f63cf8d6e686e896);
+
+        
+</script>
+</html>
